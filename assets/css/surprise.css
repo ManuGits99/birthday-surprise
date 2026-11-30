@@ -173,7 +173,7 @@
     padding: .68rem 1rem;
     border: 1px solid transparent;
     border-radius: .85rem;
-    background: #DC143C;
+    background: #dc074b;
     box-shadow: 0 4px 12px #733d7033;
     color: #fff;
     cursor: pointer;
@@ -195,7 +195,7 @@
 
     .reveal-face:hover .reveal-mark { transform: translateY(-4px) rotate(-7deg); }
     .reveal-face:hover .reveal-action,
-    .reveal-return:hover { background: #ff0000; }
+    .reveal-return:hover { background: #bd0641; }
 }
 
 .surprise-page button:focus-visible {
@@ -276,12 +276,12 @@
 .finale-lock-content .reveal-action {
     min-width: 6rem;
     border: 1px solid transparent;
-    background: #DC143C;
+    background: #dc074b;
     box-shadow: 0 4px 12px #733d7033;
     color: #fff;
 }
 
-.finale-lock-content .reveal-action:hover { background: #ff0000; }
+.finale-lock-content .reveal-action:hover { background: #bd0641; }
 
 .cake-finale {
     --stage-gutter: clamp(.85rem, 4vw, 3rem);
@@ -867,7 +867,7 @@
 
 .wishes-header h2 {
     margin: 0;
-    font: 400 clamp(2rem, 5.5vw, 1.7rem)/1.2 'Beauty Gadish', Georgia, serif;
+    font: 400 clamp(1.6rem, 5.5vw, 2.4rem)/1.15 'Beauty Gadish', Georgia, serif;
     letter-spacing: .02em;
     word-spacing: .18em;
     overflow-wrap: anywhere;
@@ -1061,6 +1061,118 @@
     75% { transform: rotate(calc(var(--print-tilt) - 3deg)); }
 }
 
+/* ===== Friend-request popup ===== */
+.friend-dialog {
+    width: min(26rem, calc(100% - 1.5rem));
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.6rem;
+    background: transparent;
+    overflow: visible;
+    color: var(--ink, #2d1c33);
+}
+
+.friend-dialog::backdrop {
+    background: rgb(33 11 29 / 62%);
+    -webkit-backdrop-filter: blur(6px) saturate(90%);
+    backdrop-filter: blur(6px) saturate(90%);
+}
+
+.friend-dialog[open] { animation: wishes-appear 300ms ease-out both; }
+
+.friend-ask[hidden],
+.friend-thanks[hidden] { display: none; }
+
+.friend-ask,
+.friend-thanks {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    min-height: 16rem;
+    padding: 2.1rem 1.5rem 2.3rem;
+    border: 1px solid #ffe1ec;
+    border-radius: 1.6rem;
+    background: #fff5f8;
+    box-shadow: 0 22px 60px #2a0e2170;
+    text-align: center;
+    overflow: hidden;
+}
+
+.friend-emoji { font-size: 2.7rem; line-height: 1; }
+
+.friend-ask h2,
+.friend-thanks h2 {
+    margin: 0;
+    color: #8a1b50;
+    font: 400 clamp(1.7rem, 6vw, 2.4rem)/1.2 'Lucy Said Ok', cursive;
+}
+
+.friend-thanks p { margin: 0; color: #6a4258; font-size: 1.02rem; }
+
+.friend-type {
+    min-height: 1.5em;
+    font-weight: 600;
+}
+
+.friend-type::after {
+    content: '|';
+    margin-left: .08em;
+    color: #dc074b;
+    font-weight: 400;
+    animation: friend-caret 900ms steps(1) infinite;
+}
+
+@keyframes friend-caret { 50% { opacity: 0; } }
+
+.friend-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.friend-yes,
+.friend-no,
+.friend-done {
+    min-height: 46px;
+    min-width: 6.5rem;
+    padding: .6rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: .85rem;
+    font: 700 1.05rem/1.2 'Segoe UI', system-ui, sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.friend-yes,
+.friend-done {
+    background: #dc074b;
+    color: #fff;
+    box-shadow: 0 4px 12px #733d7033;
+}
+
+.friend-yes:hover,
+.friend-done:hover { background: #bd0641; }
+
+.friend-no {
+    border-color: #f0c9da;
+    background: #fff;
+    color: #8a1b50;
+}
+
+.friend-no.is-dodging {
+    position: fixed;
+    z-index: 10;
+    margin: 0;
+    transition: left 120ms ease, top 120ms ease;
+}
+
+.friend-dialog:focus-visible,
+.friend-dialog :focus-visible { outline: 3px solid #a2599d; outline-offset: 3px; }
+
 @media (max-aspect-ratio: 4/5) {
     .surprise-page::before {
         background:
@@ -1117,8 +1229,12 @@
 
     .cake-stage-content h2 { font-size: clamp(2.6rem, 12.5vw, 3.8rem); }
 
-    /* Mobile: smaller button text */
-    .reveal-action { font-size: .88rem; padding: .6rem .85rem; }
+    /* Mobile: smaller, more compact buttons */
+    .reveal-action {
+        min-height: 40px;
+        padding: .4rem .8rem;
+        font-size: .8rem;
+    }
 
     /* Mobile: show only the compact "Birthday wishes" button, hide the big notice card */
     .finale-wishes-notice { display: none; }
@@ -1159,6 +1275,12 @@
         max-height: min(70dvh, 34rem);
     }
 
+    .wishes-header h2 {
+        font-size: 1.3rem;
+        word-spacing: .06em;
+        line-height: 1.1;
+    }
+
     .wishes-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: .65rem;
@@ -1175,6 +1297,12 @@
     }
 
     .wishes-grid .reveal-mark { grid-row: auto; }
+
+    .wishes-grid .reveal-action {
+        min-height: 36px;
+        padding: .34rem .9rem;
+        font-size: .76rem;
+    }
 
     .wish-back:not([hidden]) {
         gap: .55rem;

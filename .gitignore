@@ -9,3 +9,6 @@ Desktop.ini
 # Personal photos stay only on the local computer
 assets/images/kritika-images/
 includes/private-photos.php
+
+# Private notification secrets (Telegram token, chat id)
+includes/private-config.php

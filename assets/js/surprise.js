@@ -313,7 +313,123 @@
     wishesLauncher?.addEventListener('click', openWishes);
     closeWishesButton?.addEventListener('click', () => wishes.close());
     closeFinaleLockButton?.addEventListener('click', () => finaleLockDialog?.close());
-    closeButton?.addEventListener('click', closeFinale);
+    // Friend-request popup: shown when the finale close (X) is tapped.
+    const friendDialog = document.querySelector('[data-friend-dialog]');
+    const friendAsk = friendDialog?.querySelector('[data-friend-ask]');
+    const friendThanks = friendDialog?.querySelector('[data-friend-thanks]');
+    const friendYes = friendDialog?.querySelector('[data-friend-yes]');
+    const friendNo = friendDialog?.querySelector('[data-friend-no]');
+    const friendDone = friendDialog?.querySelector('[data-friend-done]');
+    const friendType = friendDialog?.querySelector('[data-friend-type]');
+    const friendTypeLines = [
+        'Ab hum friends hain, forever 🫶',
+        'Best friends, forever & always 💕',
+        'Tumne mera din bana diya 🥰',
+    ];
+    let friendAccepted = false;
+    let typeTimer;
+
+    function stopTyping() {
+        window.clearTimeout(typeTimer);
+        typeTimer = undefined;
+    }
+
+    function startTyping() {
+        if (!friendType) return;
+        stopTyping();
+        let line = 0;
+        let count = 0;
+        let deleting = false;
+        const tick = () => {
+            const chars = Array.from(friendTypeLines[line]);
+            if (!deleting) {
+                count += 1;
+                friendType.textContent = chars.slice(0, count).join('');
+                if (count >= chars.length) {
+                    deleting = true;
+                    typeTimer = window.setTimeout(tick, 1500);
+                    return;
+                }
+                typeTimer = window.setTimeout(tick, 70);
+            } else {
+                count -= 1;
+                friendType.textContent = chars.slice(0, Math.max(0, count)).join('');
+                if (count <= 0) {
+                    deleting = false;
+                    line = (line + 1) % friendTypeLines.length;
+                    typeTimer = window.setTimeout(tick, 400);
+                    return;
+                }
+                typeTimer = window.setTimeout(tick, 38);
+            }
+        };
+        friendType.textContent = '';
+        tick();
+    }
+
+    function dodgeNo() {
+        if (!friendNo) return;
+        const pad = 10;
+        const maxLeft = Math.max(pad, window.innerWidth - friendNo.offsetWidth - pad);
+        const maxTop = Math.max(pad, window.innerHeight - friendNo.offsetHeight - pad);
+        friendNo.classList.add('is-dodging');
+        friendNo.style.left = `${pad + Math.random() * (maxLeft - pad)}px`;
+        friendNo.style.top = `${pad + Math.random() * (maxTop - pad)}px`;
+    }
+
+    function openFriendRequest() {
+        if (!friendDialog) { closeFinale(); return; }
+        if (friendDialog.open) return;
+        friendAccepted = false;
+        stopTyping();
+        if (friendThanks) friendThanks.hidden = true;
+        if (friendAsk) friendAsk.hidden = false;
+        if (friendNo) {
+            friendNo.classList.remove('is-dodging');
+            friendNo.style.left = '';
+            friendNo.style.top = '';
+        }
+        friendDialog.showModal();
+        friendYes?.focus({ preventScroll: true });
+    }
+
+    friendNo?.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') dodgeNo();
+    });
+    friendNo?.addEventListener('pointerdown', (event) => { event.preventDefault(); dodgeNo(); });
+    friendNo?.addEventListener('focus', dodgeNo);
+    friendNo?.addEventListener('click', (event) => { event.preventDefault(); dodgeNo(); });
+
+    friendYes?.addEventListener('click', () => {
+        friendAccepted = true;
+        if (friendAsk) friendAsk.hidden = true;
+        if (friendThanks) friendThanks.hidden = false;
+        friendDone?.focus({ preventScroll: true });
+        soundEffects?.play('notification');
+        startTyping();
+
+        // Notify the sender (fire-and-forget).
+        const acceptUrl = friendDialog?.dataset.acceptUrl;
+        if (acceptUrl && !friendDialog.dataset.notified) {
+            friendDialog.dataset.notified = '1';
+            fetch(acceptUrl, { method: 'POST', keepalive: true }).catch(() => {});
+        }
+    });
+
+    friendDone?.addEventListener('click', () => {
+        stopTyping();
+        if (friendDialog?.open) friendDialog.close();
+        closeFinale();
+    });
+
+    friendDialog?.addEventListener('close', stopTyping);
+
+    // Don't let Escape dismiss the question until she answers.
+    friendDialog?.addEventListener('cancel', (event) => {
+        if (!friendAccepted) event.preventDefault();
+    });
+
+    closeButton?.addEventListener('click', openFriendRequest);
     closePhotoViewerButton?.addEventListener('click', () => closePhotoViewer());
     photoViewer?.addEventListener('click', (event) => {
         if (event.target === photoViewer) closePhotoViewer();

@@ -30,7 +30,7 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
     <main class="surprise-shell" aria-labelledby="surprise-title">
         <header class="surprise-heading">
             <h1 id="surprise-title">Ek card choose karo</h1>
-            <p>Isme dono cards ko open kar fir finale unlock hoga.</p>
+            <p>Inn dono cards ko open kar fir finale unlock hoga.</p>
         </header>
 
         <div class="reveal-grid">
@@ -41,7 +41,7 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
                         <button class="reveal-face reveal-front" type="button" data-reveal-front aria-expanded="false" aria-controls="memory-back-<?= $memoryNumber ?>">
                             <span class="reveal-mark" aria-hidden="true"><?= $index === 0 ? '🤗' : '😛' ?></span>
                             <span class="reveal-name">Memory <?= $memoryNumber ?></span>
-                            <span class="reveal-action">Reveal card</span>
+                            <span class="reveal-action">Open karo</span>
                         </button>
                         <div class="reveal-back" id="memory-back-<?= $memoryNumber ?>" data-reveal-back hidden>
                             <figure class="reveal-memory">
@@ -60,8 +60,8 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
             <article class="reveal-card reveal-card--cake" data-cake-card>
                 <button class="reveal-face" type="button" aria-labelledby="cake-reveal-label cake-card-label" aria-haspopup="dialog" aria-controls="birthday-finale" data-reveal-cake>
                     <span class="reveal-mark" aria-hidden="true">🎂</span>
-                    <span class="reveal-name" id="cake-card-label">Birthday finale</span>
-                    <span class="reveal-action" id="cake-reveal-label" data-cake-action>Open both memories first</span>
+                    <span class="reveal-name" id="cake-card-label">Birthday Surprise Card</span>
+                    <span class="reveal-action" id="cake-reveal-label" data-cake-action>Aise direct nahi, pehle dono cards open karo 😁!</span>
                 </button>
             </article>
         </div>
@@ -165,6 +165,23 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
                     </div>
                 </article>
             <?php endforeach; ?>
+        </div>
+    </dialog>
+
+    <dialog id="friend-request" class="friend-dialog" aria-labelledby="friend-title" data-friend-dialog data-accept-url="<?= e(url('friend-accept.php')) ?>">
+        <div class="friend-ask" data-friend-ask>
+            <span class="friend-emoji" aria-hidden="true">🥹</span>
+            <h2 id="friend-title">Kya tum meri friend banogi?</h2>
+            <div class="friend-choices">
+                <button class="friend-yes" type="button" data-friend-yes>Yes</button>
+                <button class="friend-no" type="button" data-friend-no>No</button>
+            </div>
+        </div>
+        <div class="friend-thanks" data-friend-thanks hidden>
+            <span class="friend-emoji" aria-hidden="true">🥰</span>
+            <h2>Thank you for accepting! 💖</h2>
+            <p class="friend-type" data-friend-type aria-live="polite">Ab hum friends hain 😊</p>
+            <button class="friend-done" type="button" data-friend-done>Close</button>
         </div>
     </dialog>
 </body>
