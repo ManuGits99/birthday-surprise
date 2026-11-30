@@ -1,9 +1,35 @@
+@font-face {
+    font-family: 'Beauty Gadish';
+    src: url('../fonts/Beauty%20Gadish%20OTF.otf') format('opentype');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Hugh is Life';
+    src: url('../fonts/Hugh%20is%20Life%20Personal%20Use%20.ttf') format('truetype');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lucy Said Ok';
+    src: url('../fonts/Lucy%20Said%20Ok%20Personal%20Use.ttf') format('truetype');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'My Sunshine';
+    src: url('../fonts/MySunshine.otf') format('opentype');
+    font-display: swap;
+}
+
 :root {
     color-scheme: light;
     --ink: #2d1c33;
     --muted: #65526b;
     --accent: #733d70;
     --line: #e6d6e3;
+    /* Change this one value to try another heading font. */
+    --entry-title-font: 'Lucy Said Ok', cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -138,8 +164,8 @@
 .entry-confetti-piece:nth-child(4n) { border-radius: 50%; }
 
 @keyframes entry-balloon-sway {
-    from { transform: translate(calc(var(--balloon-direction) * .16%), -.28%) rotate(calc(var(--balloon-direction) * .27deg)) scale(1.014); }
-    to { transform: translate(calc(var(--balloon-direction) * .63%), -.86%) rotate(calc(var(--balloon-direction) * -.43deg)) scale(1.02); }
+    from { transform: translate(calc(var(--balloon-direction) * .45%), -.35%) rotate(calc(var(--balloon-direction) * .7deg)) scale(1.012); }
+    to { transform: translate(calc(var(--balloon-direction) * 1.7%), -1.1%) rotate(calc(var(--balloon-direction) * -1.05deg)) scale(1.025); }
 }
 
 @keyframes entry-candle-flicker {
@@ -154,6 +180,11 @@
     9%, 88% { opacity: .67; }
     50% { transform: translate3d(var(--confetti-sway), calc(var(--scene-height) / 2), 0) rotate(195deg) rotateY(145deg); }
     100% { opacity: 0; transform: translate3d(0, calc(var(--scene-height) + 1.5rem), 0) rotate(410deg) rotateY(330deg); }
+}
+
+@keyframes romantic-title-flow {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
 }
 
 @media (max-aspect-ratio: 4/5) {
@@ -176,11 +207,14 @@
 @media (prefers-reduced-motion: reduce) {
     .entry-balloon-sway, .entry-candles, .entry-confetti { display: none; }
     .entry-surprise-frame { transition: none; }
+    .entry-card h1 { animation: none; }
 }
 
 .entry-card {
+    position: relative;
+    z-index: 1;
     width: min(100%, 430px);
-    min-width: 0;
+    min-width: 500px;
     padding: 2.25rem clamp(1rem, 6vw, 2.6rem) 1rem;
     border: 1px solid rgb(255 255 255 / 65%);
     border-radius: 1.75rem;
@@ -231,20 +265,29 @@
 
 .entry-card h1 {
     margin: 0;
-    font-size: clamp(2.55rem, 8vw, 3.25rem);
-    font-weight: 750;
-    letter-spacing: -.055em;
-    line-height: 1.04;
+    background: linear-gradient(105deg, #ba0037 4%, #f02b66 26%, #ff99b4 45%, #c92362 64%, #f7b152 82%, #ba0037 100%);
+    background-size: 260% 100%;
     color: #b1002f;
+    font-family: var(--entry-title-font);
+    font-size: clamp(2.65rem, 8vw, 5.55rem);
+    font-weight: 400;
+    letter-spacing: .01em;
+    line-height: 1.22;
+    white-space: nowrap;
+    text-shadow: 0 4px 18px rgb(198 20 73 / 18%);
+    animation: romantic-title-flow 7.5s ease-in-out infinite alternate;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .entry-message {
     margin: .95rem 0 0;
     color: var(--muted);
-    font-size: 1.03rem;
+    font-size: 1.25rem;
 }
 
-.entry-question { margin: .45rem 0 0; font-weight: 650; }
+.entry-question { margin: .45rem 0 0; font-weight: 650; font-size: 1.15rem; }
 
 .choice-area {
     --answer-width: clamp(4.75rem, 25vw, 6.75rem);

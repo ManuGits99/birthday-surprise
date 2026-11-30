@@ -26,6 +26,20 @@
 
     const wishes = document.querySelector('#birthday-wishes');
     const wishCards = [];
+    const memoryCards = [...document.querySelectorAll('.reveal-card--memory')];
+    const openedMemoryCards = new Set();
+    const revealButton = document.querySelector('[data-reveal-cake]');
+    const cakeCard = document.querySelector('[data-cake-card]');
+    const cakeAction = document.querySelector('[data-cake-action]');
+
+    function updateCakeUnlock() {
+        const unlocked = memoryCards.length > 0 && openedMemoryCards.size === memoryCards.length;
+        cakeCard?.classList.toggle('is-unlocked', unlocked);
+        if (cakeAction) cakeAction.textContent = unlocked ? 'Reveal card' : 'Open both memories first';
+        return unlocked;
+    }
+
+    updateCakeUnlock();
 
     for (const card of document.querySelectorAll('[data-reveal-card]')) {
         const flipper = card.querySelector('[data-reveal-flipper]');
@@ -62,6 +76,10 @@
             spinCard(flipper, () => {
                 if (isWishCard && !wishes.open) return;
                 showCardFace(flipped);
+                if (flipped && memoryCards.includes(card)) {
+                    openedMemoryCards.add(card);
+                    updateCakeUnlock();
+                }
             }, turns);
         }
 
@@ -94,9 +112,11 @@
         }
     }
 
-    const revealButton = document.querySelector('[data-reveal-cake]');
     const finale = document.querySelector('#birthday-finale');
     if (!revealButton || !finale) return;
+
+    const finaleLockDialog = document.querySelector('#finale-lock-dialog');
+    const closeFinaleLockButton = finaleLockDialog?.querySelector('[data-close-finale-lock]');
 
     const particles = finale.querySelector('[data-finale-particles]');
     if (particles) {
@@ -178,11 +198,40 @@
     const wishesNotice = wishesAccess?.querySelector('[data-wishes-notice]');
     const wishesLauncher = wishesAccess?.querySelector('[data-wishes-launcher]');
     const wishesStatus = finale.querySelector('[data-wishes-status]');
+    const photoViewer = finale.querySelector('[data-photo-viewer]');
+    const photoViewerImage = photoViewer?.querySelector('[data-photo-viewer-image]');
+    const photoViewerCaption = photoViewer?.querySelector('[data-photo-viewer-caption]');
+    const closePhotoViewerButton = photoViewer?.querySelector('[data-close-photo-viewer]');
     const soundEffects = typeof birthdaySound === 'undefined' ? null : birthdaySound;
     const audio = finale.querySelector('[data-birthday-audio]');
     const audioSource = audio?.dataset.src?.trim();
     const hasAudio = Boolean(audioSource && audioSource !== '#');
     let activeFinaleRun;
+    let photoTrigger;
+
+    function closePhotoViewer(restoreFocus = true) {
+        if (!photoViewer || photoViewer.hidden) return;
+        photoViewer.hidden = true;
+        if (photoViewerImage) {
+            photoViewerImage.removeAttribute('src');
+            photoViewerImage.alt = '';
+        }
+        if (restoreFocus) photoTrigger?.focus({ preventScroll: true });
+        photoTrigger = undefined;
+    }
+
+    for (const photoCard of finale.querySelectorAll('[data-finale-photo]')) {
+        photoCard.addEventListener('click', () => {
+            const image = photoCard.querySelector('img');
+            if (!photoViewer || !photoViewerImage || !image) return;
+            photoTrigger = photoCard;
+            photoViewerImage.src = image.currentSrc || image.src;
+            photoViewerImage.alt = image.alt;
+            if (photoViewerCaption) photoViewerCaption.textContent = photoCard.querySelector('.finale-photo-caption')?.textContent ?? '';
+            photoViewer.hidden = false;
+            closePhotoViewerButton?.focus({ preventScroll: true });
+        });
+    }
 
     wishes?.addEventListener('close', () => {
         for (const card of wishCards) card.cancelSpin();
@@ -220,6 +269,7 @@
     function resetFinale() {
         if (!activeFinaleRun) return;
 
+        closePhotoViewer(false);
         window.clearTimeout(activeFinaleRun.wishesTimer);
         activeFinaleRun = undefined;
         if (wishes?.open) wishes.close();
@@ -240,6 +290,10 @@
     }
 
     revealButton.addEventListener('click', () => {
+        if (!updateCakeUnlock()) {
+            finaleLockDialog?.showModal();
+            return;
+        }
         if (finale.open) return;
 
         resetFinale();
@@ -258,7 +312,19 @@
     wishesNotice?.addEventListener('click', openWishes);
     wishesLauncher?.addEventListener('click', openWishes);
     closeWishesButton?.addEventListener('click', () => wishes.close());
+    closeFinaleLockButton?.addEventListener('click', () => finaleLockDialog?.close());
     closeButton?.addEventListener('click', closeFinale);
+    closePhotoViewerButton?.addEventListener('click', () => closePhotoViewer());
+    photoViewer?.addEventListener('click', (event) => {
+        if (event.target === photoViewer) closePhotoViewer();
+    });
+    finale.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && photoViewer && !photoViewer.hidden) {
+            event.preventDefault();
+            event.stopPropagation();
+            closePhotoViewer();
+        }
+    });
     finale.addEventListener('cancel', (event) => {
         event.preventDefault();
         closeFinale();

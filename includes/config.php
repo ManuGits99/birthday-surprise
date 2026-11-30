@@ -15,17 +15,17 @@ $birthday = [
         'health' => [
             'title' => 'Health',
             'icon' => '❤️',
-            'message' => 'May you stay healthy, sleep well, and have the energy to do the things you love.',
+            'message' => 'Hamesha healthy raho, apna khayal rakho aur tumhari life mein medicines se zyada chocolates ho!',
         ],
         'wealth' => [
             'title' => 'Wealth',
             'icon' => '💰',
-            'message' => 'May your hard work bring you good opportunities, financial peace, and the freedom to enjoy what you earn.',
+            'message' => 'Itni success mile ki shopping karte waqt price tag dekhne ki zarurat hi na pade!',
         ],
         'happiness' => [
             'title' => 'Happiness',
             'icon' => '😊',
-            'message' => 'May you laugh often, spend time with the people you love, and have more days you wish you could replay.',
+            'message' => 'Tumhare chehre ki smile kabhi kam na ho, aur zindagi tumhe har woh khushi de jo tum deserve karti ho!',
         ],
     ],
     'balloons' => [
@@ -34,18 +34,18 @@ $birthday = [
             'image' => 'assets/images/memory-placeholder.svg',
             'width' => 800,
             'height' => 1000,
-            'alt' => 'Two cups of coffee on a café table',
-            'title' => 'The “quick” coffee',
-            'note' => 'One coffee turned into three hours. The waiter started stacking chairs around us.',
+            'alt' => 'Too Sweet to Handle 🎂',
+            'title' => 'Too Sweet to Handle 🎂',
+            'note' => 'Zindagi mein aise hi chhote-chhote moments aate rahein, aur tumhari smile har saal aur bhi khoobsurat hoti rahe.',
         ],
         [
             'color' => 'yellow',
             'image' => 'assets/images/memory-placeholder.svg',
             'width' => 800,
             'height' => 1000,
-            'alt' => 'A pink sunset over a distant city skyline',
-            'title' => 'Our best wrong turn',
-            'note' => 'Got lost, found this sunset, and decided we’d meant to go there all along.',
+            'alt' => 'Pretty in Pink 🎀',
+            'title' => 'Pretty in Pink 🎀',
+            'note' => 'Waise toh pink colour accha hai, par tumne pehen kar uski bhi beauty badha di. Nazar na lage madam ji!',
         ],
         [
             'color' => 'purple',
@@ -53,7 +53,7 @@ $birthday = [
             'width' => 800,
             'height' => 1000,
             'alt' => 'A pink birthday cake with glowing candles',
-            'title' => 'Cake math',
+            'title' => 'Simplicity mein beauty 👸',
             'note' => 'If we each take a slice from opposite sides, nobody can tell how much we’ve eaten. Probably.',
         ],
         [
@@ -62,8 +62,13 @@ $birthday = [
             'width' => 800,
             'height' => 1000,
             'alt' => 'A favourite photo of Kritika',
-            'title' => 'A beautiful memory',
+            'title' => 'Smile mein magic 🤗',
             'note' => 'A moment I wanted to keep right here.',
         ],
     ],
 ];
+
+$privatePhotosConfig = __DIR__ . '/private-photos.php';
+if (is_file($privatePhotosConfig)) {
+    require $privatePhotosConfig;
+}
