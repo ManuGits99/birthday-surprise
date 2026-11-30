@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Birthday memory placeholder</title>
+  <desc id="desc">A soft pink placeholder with a birthday heart.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde9f0"/><stop offset="1" stop-color="#e8d8ff"/></linearGradient></defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="440" r="158" fill="#fff" fill-opacity=".52"/>
+  <path d="M400 584c-21-28-126-102-126-183 0-46 31-79 74-79 25 0 43 12 52 28 9-16 27-28 52-28 43 0 74 33 74 79 0 81-105 155-126 183Z" fill="#d94d78"/>
+  <text x="400" y="735" text-anchor="middle" fill="#7b3657" font-family="Georgia, serif" font-size="41">A special memory</text>
+</svg>

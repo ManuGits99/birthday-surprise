@@ -1,0 +1,10 @@
+# Operating-system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local editor settings
+.vscode/
+
+# Personal photos stay only on the local computer
+assets/images/kritika-images/

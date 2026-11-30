@@ -1,0 +1,270 @@
+(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pendingSpins = new WeakMap();
+
+    function spinCard(card, finish, turns) {
+        if (pendingSpins.has(card)) return;
+        if (reducedMotion.matches || typeof card.animate !== 'function') {
+            finish();
+            return;
+        }
+
+        const spin = card.animate([
+            { transform: 'perspective(1150px) rotateY(0deg)' },
+            { transform: `perspective(1150px) rotateY(${turns * 360}deg)` },
+        ], { duration: turns * 550, easing: 'ease-in-out' });
+        pendingSpins.set(card, spin);
+
+        spin.finished.then(() => {
+            if (pendingSpins.get(card) !== spin) return;
+            pendingSpins.delete(card);
+            finish();
+        }, () => {
+            if (pendingSpins.get(card) === spin) pendingSpins.delete(card);
+        });
+    }
+
+    const wishes = document.querySelector('#birthday-wishes');
+    const wishCards = [];
+
+    for (const card of document.querySelectorAll('[data-reveal-card]')) {
+        const flipper = card.querySelector('[data-reveal-flipper]');
+        const front = card.querySelector('[data-reveal-front]');
+        const back = card.querySelector('[data-reveal-back]');
+        const flipBack = card.querySelector('[data-flip-back]');
+        if (!flipper || !front || !back) continue;
+        const isWishCard = wishes?.contains(card);
+
+        function showCardFace(flipped, transferFocus = true) {
+            const activeFace = flipped ? back : front;
+            const inactiveFace = flipped ? front : back;
+            const activeControl = flipped ? (flipBack ?? back) : front;
+            const moveFocus = transferFocus && inactiveFace.contains(document.activeElement);
+
+            front.setAttribute('aria-expanded', String(flipped));
+            activeFace.hidden = false;
+            inactiveFace.hidden = true;
+            if (moveFocus) activeControl.focus({ preventScroll: true });
+        }
+
+        function turnCard(flipped, turns) {
+            const otherWishes = isWishCard && flipped
+                ? wishCards.filter((wish) => wish.element !== card)
+                : [];
+            for (const wish of otherWishes) {
+                if (wish.isRevealed()) {
+                    wish.closeWithSpin();
+                } else {
+                    wish.cancelSpin();
+                }
+            }
+
+            spinCard(flipper, () => {
+                if (isWishCard && !wishes.open) return;
+                showCardFace(flipped);
+            }, turns);
+        }
+
+        front.addEventListener('click', () => turnCard(true, 2));
+        flipBack?.addEventListener('click', () => turnCard(false, 1));
+
+        if (isWishCard) {
+            const cancelSpin = () => {
+                const spin = pendingSpins.get(flipper);
+                pendingSpins.delete(flipper);
+                spin?.cancel();
+            };
+            wishCards.push({
+                element: card,
+                cancelSpin,
+                isRevealed() {
+                    return !back.hidden;
+                },
+                closeWithSpin() {
+                    cancelSpin();
+                    spinCard(flipper, () => {
+                        if (wishes.open) showCardFace(false);
+                    }, 1);
+                },
+                reset(transferFocus = false) {
+                    cancelSpin();
+                    showCardFace(false, transferFocus);
+                },
+            });
+        }
+    }
+
+    const revealButton = document.querySelector('[data-reveal-cake]');
+    const finale = document.querySelector('#birthday-finale');
+    if (!revealButton || !finale) return;
+
+    const particles = finale.querySelector('[data-finale-particles]');
+    if (particles) {
+        const groups = [
+            {
+                kind: 'confetti',
+                lanes: [3, 6, 10, 14, 17, 21, 25, 29, 33, 37, 42, 47, 52, 57, 62, 67, 71, 75, 78, 82, 85, 88, 91, 94, 97],
+                size: 5, sizeVariation: 6, duration: 5, durationVariation: 4,
+                colors: ['#ffce7e', '#ff99b6', '#c4a2ff', '#ff777f', '#fff0b1'],
+            },
+            {
+                kind: 'heart', lanes: [5, 13, 22, 32, 65, 77, 87, 95],
+                size: 13, sizeVariation: 15, duration: 7, durationVariation: 5,
+                colors: ['#ff385e', '#ed284b', '#ff536c'],
+            },
+            {
+                kind: 'balloon', lanes: [7, 17, 28, 72, 84, 94],
+                size: 23, sizeVariation: 20, duration: 12, durationVariation: 6,
+                colors: ['#ee729f', '#dcb084', '#a987ed', '#f58ab2', '#b497ee', '#f47e85'],
+            },
+        ];
+        const fragment = document.createDocumentFragment();
+
+        for (const group of groups) {
+            group.lanes.forEach((lane, index) => {
+                const particle = document.createElement('span');
+                const duration = group.duration + Math.random() * group.durationVariation;
+                const size = group.size + Math.round(Math.random() * group.sizeVariation);
+                const sway = (index % 2 ? -1 : 1) * (12 + Math.round(Math.random() * 26));
+                particle.className = `finale-particle finale-particle--${group.kind}`;
+                particle.style.setProperty('--particle-x', `${lane}%`);
+                particle.style.setProperty('--particle-size', size);
+                particle.style.setProperty('--particle-color', group.colors[index % group.colors.length]);
+                particle.style.setProperty('--particle-sway', `${sway}px`);
+                particle.style.setProperty('--particle-duration', `${duration.toFixed(2)}s`);
+                particle.style.setProperty('--particle-delay', `${(-duration * Math.random()).toFixed(2)}s`);
+                fragment.append(particle);
+            });
+        }
+
+        const fireworks = [
+            { x: 17, y: 14, delay: 0, color: '#ffd58f', scale: 1 },
+            { x: 82, y: 13, delay: 140, color: '#ff89b8', scale: 1.08 },
+            { x: 34, y: 9, delay: 390, color: '#d5b5ff', scale: .68 },
+            { x: 69, y: 19, delay: 620, color: '#ffad97', scale: .8 },
+            { x: 11, y: 22, delay: 900, color: '#ffa4cc', scale: .76 },
+            { x: 88, y: 22, delay: 1120, color: '#ffe191', scale: .84 },
+        ];
+
+        for (const { x, y, delay, color, scale } of fireworks) {
+            const burst = document.createElement('span');
+            burst.className = 'finale-firework';
+            burst.style.setProperty('--firework-x', `${x}%`);
+            burst.style.setProperty('--firework-y', `${y}%`);
+            burst.style.setProperty('--firework-delay', `${delay}ms`);
+            burst.style.setProperty('--firework-color', color);
+            burst.style.setProperty('--firework-scale', scale);
+
+            const sparkCount = 24;
+            for (let index = 0; index < sparkCount; index++) {
+                const spark = document.createElement('span');
+                const angle = index * 360 / sparkCount + Math.random() * 6;
+                const reach = index % 3 === 0 ? 24 + Math.random() * 12 : 38 + Math.random() * 12;
+                spark.className = 'finale-firework-spark';
+                spark.style.setProperty('--spark-angle', `${angle}deg`);
+                spark.style.setProperty('--spark-reach', `${reach}%`);
+                burst.append(spark);
+            }
+
+            fragment.append(burst);
+        }
+
+        particles.append(fragment);
+    }
+
+    const closeButton = finale.querySelector('[data-close-cake]');
+    const closeWishesButton = wishes?.querySelector('[data-close-wishes]');
+    const wishesAccess = finale.querySelector('[data-wishes-access]');
+    const wishesNotice = wishesAccess?.querySelector('[data-wishes-notice]');
+    const wishesLauncher = wishesAccess?.querySelector('[data-wishes-launcher]');
+    const wishesStatus = finale.querySelector('[data-wishes-status]');
+    const soundEffects = typeof birthdaySound === 'undefined' ? null : birthdaySound;
+    const audio = finale.querySelector('[data-birthday-audio]');
+    const audioSource = audio?.dataset.src?.trim();
+    const hasAudio = Boolean(audioSource && audioSource !== '#');
+    let activeFinaleRun;
+
+    wishes?.addEventListener('close', () => {
+        for (const card of wishCards) card.cancelSpin();
+    });
+
+    function scheduleWishesNotice(run) {
+        if (!wishes || !wishesAccess) return;
+
+        for (const card of wishCards) card.reset();
+
+        const arrivals = [...finale.querySelectorAll('.finale-polaroid')]
+            .flatMap((polaroid) => polaroid.getAnimations?.() ?? [])
+            .filter((animation) => animation.animationName === 'finale-photo-rise')
+            .map((animation) => animation.finished);
+
+        Promise.allSettled(arrivals).then(() => {
+            if (run !== activeFinaleRun || !finale.open) return;
+
+            run.wishesTimer = window.setTimeout(() => {
+                if (run !== activeFinaleRun || !finale.open) return;
+                wishesAccess.hidden = false;
+                if (wishesStatus) wishesStatus.textContent = 'I have a message for you. Birthday wishes are ready to open.';
+                soundEffects?.play('notification');
+            }, 2200);
+        });
+    }
+
+    function openWishes() {
+        if (!wishes || wishes.open || !finale.open || wishesAccess.hidden) return;
+        if (wishesNotice) wishesNotice.hidden = true;
+        wishesLauncher?.focus({ preventScroll: true });
+        wishes.showModal();
+    }
+
+    function resetFinale() {
+        if (!activeFinaleRun) return;
+
+        window.clearTimeout(activeFinaleRun.wishesTimer);
+        activeFinaleRun = undefined;
+        if (wishes?.open) wishes.close();
+        if (wishesAccess) wishesAccess.hidden = true;
+        if (wishesNotice) wishesNotice.hidden = false;
+        if (wishesStatus) wishesStatus.textContent = '';
+        soundEffects?.stopAll();
+
+        if (hasAudio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    }
+
+    function closeFinale() {
+        resetFinale();
+        finale.close();
+    }
+
+    revealButton.addEventListener('click', () => {
+        if (finale.open) return;
+
+        resetFinale();
+        revealButton.focus({ preventScroll: true });
+        finale.showModal();
+        const run = {};
+        activeFinaleRun = run;
+        if (hasAudio) {
+            if (!audio.hasAttribute('src')) audio.src = audioSource;
+            audio.play().catch(() => {});
+        }
+        if (wishesAccess) soundEffects?.unlock();
+        scheduleWishesNotice(run);
+    });
+
+    wishesNotice?.addEventListener('click', openWishes);
+    wishesLauncher?.addEventListener('click', openWishes);
+    closeWishesButton?.addEventListener('click', () => wishes.close());
+    closeButton?.addEventListener('click', closeFinale);
+    finale.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeFinale();
+    });
+    finale.addEventListener('close', () => {
+        if (!finale.open) resetFinale();
+    });
+    window.addEventListener('pagehide', closeFinale);
+})();

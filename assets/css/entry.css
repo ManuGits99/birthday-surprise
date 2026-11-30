@@ -1,0 +1,325 @@
+:root {
+    color-scheme: light;
+    --ink: #2d1c33;
+    --muted: #65526b;
+    --accent: #733d70;
+    --line: #e6d6e3;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.entry-page {
+    --entry-gutter: clamp(.75rem, 4vw, 1.25rem);
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: var(--entry-gutter);
+    padding-top: max(var(--entry-gutter), env(safe-area-inset-top));
+    padding-right: max(var(--entry-gutter), env(safe-area-inset-right));
+    padding-bottom: max(var(--entry-gutter), env(safe-area-inset-bottom));
+    padding-left: max(var(--entry-gutter), env(safe-area-inset-left));
+    color: var(--ink);
+    font: 1rem/1.55 'Segoe UI', system-ui, sans-serif;
+}
+
+.entry-page--birthday {
+    isolation: isolate;
+    background: #fae1ec;
+}
+
+.entry-atmosphere {
+    --scene-height: 100vh;
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+@supports (height: 100dvh) {
+    .entry-atmosphere { --scene-height: 100dvh; }
+}
+
+.entry-scene {
+    --scene-ratio: 1600 / 900;
+    --scene-image: url('../images/birthday-party-wide.webp');
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, calc(var(--scene-height) * (var(--scene-ratio))));
+    aspect-ratio: var(--scene-ratio);
+    background: var(--scene-image) center / 100% 100% no-repeat;
+    transform: translate(-50%, -50%);
+}
+
+.entry-balloon-sway {
+    position: absolute;
+    inset: 0;
+    display: none;
+    -webkit-mask-image: var(--balloon-mask);
+    mask-image: var(--balloon-mask);
+}
+
+@supports (mask-image: none) or (-webkit-mask-image: none) {
+    .entry-balloon-sway { display: block; }
+}
+
+.entry-balloon-sway--left {
+    --balloon-mask: radial-gradient(ellipse 38% 46% at 1% 0%, #000 0 77%, transparent 100%);
+    --balloon-anchor: 0%;
+    --balloon-direction: -1;
+    --balloon-period: 5.8s;
+    --balloon-delay: -.7s;
+}
+
+.entry-balloon-sway--right {
+    --balloon-mask: radial-gradient(ellipse 38% 46% at 99% 0%, #000 0 77%, transparent 100%);
+    --balloon-anchor: 100%;
+    --balloon-direction: 1;
+    --balloon-period: 6.9s;
+    --balloon-delay: -2.5s;
+}
+
+.entry-balloon-sway::before {
+    position: absolute;
+    inset: 0;
+    background: var(--scene-image) center / 100% 100% no-repeat;
+    transform-origin: var(--balloon-anchor) 0;
+    animation: entry-balloon-sway var(--balloon-period) ease-in-out var(--balloon-delay) infinite alternate;
+    content: '';
+}
+
+.entry-candles,
+.entry-confetti { position: absolute; inset: 0; }
+
+.entry-candles--tall { display: none; }
+
+.entry-candle-glow {
+    position: absolute;
+    top: var(--candle-y);
+    left: var(--candle-x);
+    width: 2.4%;
+    height: 5.75%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #fff6cfdd 10%, #ffd482b0 34%, #ffb56652 52%, transparent 72%);
+    mix-blend-mode: screen;
+    animation: entry-candle-flicker 1.52s ease-in-out calc(var(--candle-index) * -.37s) infinite;
+}
+
+.entry-candle-glow:nth-child(even) { animation-duration: 1.91s; }
+
+.entry-confetti-piece {
+    --confetti-color: #e9a93b;
+    --confetti-duration: 12s;
+    --confetti-sway: clamp(.9rem, 2.5vw, 2.25rem);
+    position: absolute;
+    top: -.75rem;
+    left: var(--confetti-x);
+    width: clamp(3px, .38vw, 7px);
+    height: clamp(5px, .58vw, 9px);
+    border-radius: 1px;
+    background: var(--confetti-color);
+    animation: entry-confetti-fall var(--confetti-duration) linear calc(var(--confetti-index) * -.94s) infinite;
+}
+
+.entry-confetti-piece:nth-child(3n + 2) {
+    --confetti-color: #e867a4;
+    --confetti-duration: 9.5s;
+}
+
+.entry-confetti-piece:nth-child(3n) {
+    --confetti-color: #a88cdd;
+    --confetti-duration: 14s;
+}
+
+.entry-confetti-piece:nth-child(even) { --confetti-sway: clamp(-2.25rem, -2.5vw, -.9rem); }
+.entry-confetti-piece:nth-child(4n) { border-radius: 50%; }
+
+@keyframes entry-balloon-sway {
+    from { transform: translate(calc(var(--balloon-direction) * .16%), -.28%) rotate(calc(var(--balloon-direction) * .27deg)) scale(1.014); }
+    to { transform: translate(calc(var(--balloon-direction) * .63%), -.86%) rotate(calc(var(--balloon-direction) * -.43deg)) scale(1.02); }
+}
+
+@keyframes entry-candle-flicker {
+    0%, 100% { opacity: .4; transform: translate(-50%, -50%) scale(.83, .9); }
+    28% { opacity: .9; transform: translate(-46%, -55%) scale(1.12, 1.03); }
+    53% { opacity: .48; transform: translate(-53%, -48%) scale(.88, .96); }
+    73% { opacity: .76; transform: translate(-48%, -53%) scale(1.06, 1.1); }
+}
+
+@keyframes entry-confetti-fall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg); }
+    9%, 88% { opacity: .67; }
+    50% { transform: translate3d(var(--confetti-sway), calc(var(--scene-height) / 2), 0) rotate(195deg) rotateY(145deg); }
+    100% { opacity: 0; transform: translate3d(0, calc(var(--scene-height) + 1.5rem), 0) rotate(410deg) rotateY(330deg); }
+}
+
+@media (max-aspect-ratio: 4/5) {
+    .entry-scene {
+        --scene-ratio: 850 / 1510;
+        --scene-image: url('../images/birthday-party-tall.webp');
+    }
+
+    .entry-balloon-sway--left {
+        --balloon-mask: linear-gradient(#000 0 19%, transparent 28%);
+        --balloon-anchor: 50%;
+    }
+
+    .entry-balloon-sway--right { display: none; }
+    .entry-candles--wide { display: none; }
+    .entry-candles--tall { display: block; }
+    .entry-candle-glow { width: 4.8%; height: 4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entry-balloon-sway, .entry-candles, .entry-confetti { display: none; }
+    .entry-surprise-frame { transition: none; }
+}
+
+.entry-card {
+    width: min(100%, 430px);
+    min-width: 0;
+    padding: 2.25rem clamp(1rem, 6vw, 2.6rem) 1rem;
+    border: 1px solid rgb(255 255 255 / 65%);
+    border-radius: 1.75rem;
+    background: rgb(255 252 251 / 56%);
+    -webkit-backdrop-filter: blur(18px) saturate(105%);
+    backdrop-filter: blur(18px) saturate(105%);
+    box-shadow: 0 18px 50px #713a6938;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.entry-card[hidden],
+.entry-surprise-frame[hidden] { display: none; }
+
+.entry-surprise-frame {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #fae1ec;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+}
+
+.entry-surprise-frame.is-ready {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.entry-mark {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1.15rem;
+    border: 1px solid #edcfdf;
+    border-radius: 1.15rem;
+    background: #f8e4ef;
+}
+
+.entry-mark img {
+    width: 74%;
+    height: auto;
+}
+
+.entry-card h1 {
+    margin: 0;
+    font-size: clamp(2.55rem, 8vw, 3.25rem);
+    font-weight: 750;
+    letter-spacing: -.055em;
+    line-height: 1.04;
+    color: #b1002f;
+}
+
+.entry-message {
+    margin: .95rem 0 0;
+    color: var(--muted);
+    font-size: 1.03rem;
+}
+
+.entry-question { margin: .45rem 0 0; font-weight: 650; }
+
+.choice-area {
+    --answer-width: clamp(4.75rem, 25vw, 6.75rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(max(46px, 2.875rem), max-content));
+    gap: .45rem .8rem;
+    margin-top: 1.4rem;
+}
+
+.entry-button {
+    grid-row: 1;
+    width: min(100%, var(--answer-width));
+    min-width: 0;
+    min-height: 46px;
+    display: inline-grid;
+    place-items: center;
+    padding: .5rem .7rem;
+    border: 1px solid transparent;
+    border-radius: .85rem;
+    cursor: pointer;
+    font: 700 1rem/1.2 'Segoe UI', system-ui, sans-serif;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.entry-button:focus-visible { outline: 3px solid #a2599d; outline-offset: 3px; }
+
+.answer-yes {
+    grid-column: 1;
+    justify-self: end;
+    background: #DC143C;
+    color: #fff;
+    box-shadow: 0 4px 12px #733d7033;
+}
+
+.answer-yes:hover { background: #ff0000; }
+
+.answer-yes[aria-busy='true'] {
+    padding-inline: .3rem;
+    font-size: .85rem;
+    cursor: progress;
+}
+
+.answer-no {
+    grid-column: 2;
+    justify-self: start;
+    border-color: var(--line);
+    background: #fff;
+    color: var(--ink);
+}
+
+.choice-area[data-no-spot^='middle-'] .answer-no { grid-row: 2; }
+.choice-area[data-no-spot^='lower-'] .answer-no { grid-row: 3; }
+.choice-area[data-no-spot$='-left'] .answer-no { grid-column: 1; }
+.choice-area[data-no-spot$='-right'] .answer-no { justify-self: end; }
+
+@media (max-height: 32rem) {
+    .entry-card { padding-block: 1.15rem .85rem; }
+    .entry-mark { width: 3rem; height: 3rem; margin-bottom: .75rem; }
+    .entry-card h1 { font-size: clamp(2.1rem, 7vw, 2.75rem); }
+    .entry-message { margin-top: .6rem; }
+    .choice-area { margin-top: 1rem; }
+}
+
+@media (orientation: landscape) and (min-width: 32rem) and (max-height: 32rem) {
+    .entry-card {
+        display: grid;
+        width: min(100%, 44rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1rem, 4vw, 2rem);
+    }
+
+    .choice-area { margin-top: 0; }
+}
+
