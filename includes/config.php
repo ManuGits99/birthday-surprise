@@ -10,8 +10,6 @@ define('BIRTHDAY_AUDIO_PATH', 'assets/audio/happy-birthday.mp3');
 
 $birthday = [
     'name' => 'Kritika',
-    'intro' => 'I hid a few things in this box. Go on, open it.',
-    'song_video_id' => '_z-1fTlSDF0',
     'audio_url' => BIRTHDAY_AUDIO_PATH,
     'wishes' => [
         'health' => [
@@ -68,10 +66,4 @@ $birthday = [
             'note' => 'A moment I wanted to keep right here.',
         ],
     ],
-    'letter' => [
-        'I love that “let’s do something simple” with you usually turns into a story we’re still telling weeks later.',
-        'I hope this year gives you more days you wish you could replay, more people who get your jokes, and cake worth going back for.',
-        'I’m really glad I get to be your friend.',
-    ],
-    'signature' => 'Your partner in bad plans',
 ];
