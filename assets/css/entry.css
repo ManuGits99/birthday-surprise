@@ -56,9 +56,9 @@
     display: grid;
     place-items: center;
     padding: 1.25rem;
-    background: rgb(71 15 49 / 36%);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    background: rgb(71 15 49 / 12%);
+    -webkit-backdrop-filter: blur(1px);
+    backdrop-filter: blur(1px);
 }
 
 .entry-intro[hidden] { display: none; }
@@ -266,8 +266,7 @@
 }
 
 @media (max-aspect-ratio: 4/5) {
-    /* Keep the puppy/gift side of the portrait video inside the phone crop. */
-    .entry-background-video { object-position: 78% center; }
+    .entry-background-video { object-position: center; }
 
     .entry-scene {
         --scene-ratio: 850 / 1510;
@@ -283,6 +282,18 @@
     .entry-candles--wide { display: none; }
     .entry-candles--tall { display: block; }
     .entry-candle-glow { width: 4.8%; height: 4%; }
+}
+
+/* iPhone 16 Pro Max in portrait: 440 x 956 CSS pixels.
+   Fill the screen so the balloons, cake, cloud message and puppy sit at the
+   real edges; only a thin sliver is cropped from the left/right gift boxes. */
+@media (min-width: 430px) and (max-width: 450px) and (min-height: 900px) and (max-aspect-ratio: 4/5) {
+    .entry-background-video {
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .entry-card { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

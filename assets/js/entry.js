@@ -9,6 +9,14 @@
     const entryStart = document.querySelector('[data-entry-start]');
     let backgroundVideoHasAudio = false;
 
+    // Keep the scene alive on the intro screen: play muted right away so the
+    // real frames (balloons, cake, puppy, cloud message) show instead of the
+    // static poster. Sound is turned on later on the first interaction.
+    if (backgroundVideo) {
+        backgroundVideo.muted = true;
+        backgroundVideo.play().catch(() => {});
+    }
+
     function stopBackgroundVideo() {
         if (!backgroundVideo) return;
         backgroundVideo.pause();
