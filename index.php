@@ -30,7 +30,7 @@ $confettiLanes = [4, 9, 14, 19, 24, 30, 36, 43, 57, 64, 70, 76, 81, 86, 91, 96];
 </head>
 <body class="entry-page entry-page--birthday">
     <div class="entry-atmosphere" aria-hidden="true">
-        <video class="entry-background-video" loop muted autoplay playsinline preload="auto" poster="<?= e(url('assets/images/birthday-party-wide.webp')) ?>" data-background-video>
+        <video class="entry-background-video" loop muted autoplay playsinline preload="auto" data-background-video>
             <source media="(max-aspect-ratio: 4/5)" src="<?= e(asset('assets/videos/happy-birthday-kritika-portrait.mp4')) ?>" type="video/mp4">
             <source src="<?= e(asset('assets/videos/happy-birthday-kritika.mp4')) ?>" type="video/mp4">
         </video>

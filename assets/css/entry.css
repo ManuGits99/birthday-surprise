@@ -137,6 +137,10 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+    /* Still poster behind the video: if autoplay is blocked (e.g. some
+       browsers block even muted autoplay) the scene still shows instead of a
+       blank frame. The video paints over this once it plays. */
+    background: url('../images/entry-poster-wide.webp') center / cover no-repeat;
 }
 
 /* The supplied birthday video is now the full background. */
@@ -266,7 +270,10 @@
 }
 
 @media (max-aspect-ratio: 4/5) {
-    .entry-background-video { object-position: center; }
+    .entry-background-video {
+        object-position: center;
+        background-image: url('../images/entry-poster-portrait.webp');
+    }
 
     /* On phones the portrait scene (puppy, cloud message) should read clearly
        through the intro, so soften the overlay. Desktop keeps its stronger tint. */
