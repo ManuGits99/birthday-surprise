@@ -1,22 +1,4 @@
-/* ==========================================================================
-   responsive.css — ALL viewport / device responsive rules for every page.
-
-   Loaded AFTER entry.css and surprise.css on every page, so it always has the
-   final say. One place to tune how the site adapts across devices:
-   small Android phones, iPhones (incl. Pro Max), tablets (iPad), Windows
-   laptops and macOS desktops, in both portrait and landscape.
-
-   Sections:
-     1. Entry + intro pages (index.php, entry.php)
-     2. Surprise page (surprise.php)
-     3. Extra coverage (very small phones, large desktops)
-   ========================================================================== */
-
-
-/* ==========================================================================
-   1. ENTRY + INTRO  (index.php, entry.php)
-   ========================================================================== */
-
+/* 1. ENTRY + INTRO  (index.php, entry.php) */
 /* Portrait phones: show the portrait poster/scene, blurred intro teaser. */
 @media (max-aspect-ratio: 4/5) {
     .entry-background-video {
