@@ -52,7 +52,7 @@
 /* Intro page (index.php): a static birthday scene behind the start panel.
    The .entry-intro overlay's backdrop blur softens this image into a teaser. */
 .intro-page {
-    background: #fae1ec url('../images/entry-poster-wide.webp') center / cover no-repeat;
+    background: #fae1ec url('../images/birthday-party-wide.webp') center / cover no-repeat;
 }
 
 .entry-intro {
@@ -62,9 +62,11 @@
     display: grid;
     place-items: center;
     padding: 1.25rem;
-    /* Desktop: keep the birthday scene crisp behind a light tint. Phones add a
-       blur (below) for a softer teaser. */
-    background: rgb(71 15 49 / 12%);
+    /* Blur the birthday scene behind the popup on every device
+       (desktop, laptop, tablet and phone). */
+    background: rgb(71 15 49 / 14%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
 }
 
 .entry-intro[hidden] { display: none; }

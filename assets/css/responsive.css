@@ -25,17 +25,11 @@
     }
 
     .intro-page {
-        background-image: url('../images/entry-poster-portrait.webp');
+        background-image: url('../images/birthday-party-tall.webp');
     }
 
-    /* Intro screen on phones: keep the scene clear and recognisable with just a
-       light frost so the card stays readable. The video plays on the next
-       screen after the start button is tapped. */
-    .entry-intro {
-        background: rgb(255 247 251 / 8%);
-        -webkit-backdrop-filter: blur(2.5px);
-        backdrop-filter: blur(2.5px);
-    }
+    /* Intro blur (.entry-intro) is set in entry.css and shared across every
+       device, so phones and tablets get the same frosted popup background. */
 
     .entry-scene {
         --scene-ratio: 850 / 1510;
