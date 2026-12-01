@@ -2,6 +2,13 @@
 require __DIR__ . '/includes/config.php';
 require __DIR__ . '/includes/functions.php';
 
+// Always revalidate the HTML so a normal load never serves a stale page
+// (the versioned CSS/JS/video stay cached). Without this, browsers kept
+// showing the old page and the fix only appeared after a hard refresh.
+header('Cache-Control: no-cache, no-store, must-revalidate');
+header('Pragma: no-cache');
+header('Expires: 0');
+
 $entryCandles = [
     'wide' => [[11.34, 47.90], [13.47, 48.06], [15.08, 46.79], [17.23, 48.03], [19.37, 48.03]],
     'tall' => [[41.37, 79.26], [46.24, 79.50], [49.84, 79.24], [55.88, 79.44]],

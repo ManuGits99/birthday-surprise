@@ -12,10 +12,15 @@
     // Keep the scene alive on the intro screen: play muted right away so the
     // real frames (balloons, cake, puppy, cloud message) show instead of the
     // static poster. Sound is turned on later on the first interaction.
-    if (backgroundVideo) {
+    function kickBackgroundVideo() {
+        if (!backgroundVideo || backgroundVideoHasAudio) return;
         backgroundVideo.muted = true;
         backgroundVideo.play().catch(() => {});
     }
+    kickBackgroundVideo();
+    // Also re-start after a back/forward (bfcache) restore, where the video
+    // can come back paused and the script does not run again.
+    window.addEventListener('pageshow', kickBackgroundVideo);
 
     function stopBackgroundVideo() {
         if (!backgroundVideo) return;
