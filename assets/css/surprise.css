@@ -1229,11 +1229,13 @@
 
     .cake-stage-content h2 { font-size: clamp(2.6rem, 12.5vw, 3.8rem); }
 
-    /* Mobile: smaller, more compact buttons */
+    /* Mobile: smaller card titles and more compact buttons */
+    .reveal-name { font-size: clamp(1.05rem, 4.6vw, 1.5rem); }
+
     .reveal-action {
-        min-height: 40px;
-        padding: .4rem .8rem;
-        font-size: .8rem;
+        min-height: 34px;
+        padding: .3rem .65rem;
+        font-size: .72rem;
     }
 
     /* Mobile: show only the compact "Birthday wishes" button, hide the big notice card */

@@ -20,6 +20,8 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#fae1ec">
+    <link rel="icon" type="image/png" href="<?= e(url('assets/images/happy-birthday-kritika-favicon.png')) ?>">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/images/happy-birthday-kritika-favicon.png')) ?>">
     <title>Pick a Card | Birthday Surprise</title>
     <link rel="stylesheet" href="<?= e(url('assets/css/entry.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/surprise.css')) ?>">
