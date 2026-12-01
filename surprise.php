@@ -24,10 +24,10 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
     <link rel="icon" type="image/png" href="<?= e(url('assets/images/happy-birthday-kritika-favicon.png')) ?>">
     <link rel="apple-touch-icon" href="<?= e(url('assets/images/happy-birthday-kritika-favicon.png')) ?>">
     <title>Pick a Card | Birthday Surprise</title>
-    <link rel="stylesheet" href="<?= e(url('assets/css/entry.css')) ?>">
-    <link rel="stylesheet" href="<?= e(url('assets/css/surprise.css')) ?>">
-    <script src="<?= e(url('assets/js/audio.js')) ?>" defer></script>
-    <script src="<?= e(url('assets/js/surprise.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= e(asset('assets/css/entry.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('assets/css/surprise.css')) ?>">
+    <script src="<?= e(asset('assets/js/audio.js')) ?>" defer></script>
+    <script src="<?= e(asset('assets/js/surprise.js')) ?>" defer></script>
 </head>
 <body class="surprise-page">
     <main class="surprise-shell" aria-labelledby="surprise-title">
@@ -171,7 +171,7 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
         </div>
     </dialog>
 
-    <dialog id="friend-request" class="friend-dialog" aria-labelledby="friend-title" data-friend-dialog data-accept-url="<?= e(url('friend-accept.php')) ?>">
+    <dialog id="friend-request" class="friend-dialog" aria-labelledby="friend-title" data-friend-dialog data-accept-url="<?= e(url('friend-accept.php')) ?>" data-home-url="<?= e(url('index.php')) ?>">
         <div class="friend-ask" data-friend-ask>
             <span class="friend-emoji" aria-hidden="true">👉👈</span>
             <h2 id="friend-title">Kya tum meri friend banogi?</h2>

@@ -356,14 +356,31 @@
         tick();
     }
 
-    function dodgeNo() {
+    function dodgeNo(event) {
         if (!friendNo) return;
-        const pad = 10;
-        const maxLeft = Math.max(pad, window.innerWidth - friendNo.offsetWidth - pad);
-        const maxTop = Math.max(pad, window.innerHeight - friendNo.offsetHeight - pad);
+        const viewport = window.visualViewport;
+        const viewportLeft = viewport?.offsetLeft ?? 0;
+        const viewportTop = viewport?.offsetTop ?? 0;
+        const viewportWidth = viewport?.width ?? window.innerWidth;
+        const viewportHeight = viewport?.height ?? window.innerHeight;
+        const pad = 14;
+        const maxLeft = Math.max(viewportLeft + pad, viewportLeft + viewportWidth - friendNo.offsetWidth - pad);
+        const maxTop = Math.max(viewportTop + pad, viewportTop + viewportHeight - friendNo.offsetHeight - pad);
+        let left = viewportLeft + pad + Math.random() * (maxLeft - viewportLeft - pad);
+        let top = viewportTop + pad + Math.random() * (maxTop - viewportTop - pad);
+
+        // Keep the next spot away from the pointer so the button visibly dodges it.
+        if (event && 'clientX' in event) {
+            const tooClose = Math.abs(left - event.clientX) < friendNo.offsetWidth * 1.5
+                && Math.abs(top - event.clientY) < friendNo.offsetHeight * 2;
+            if (tooClose) {
+                left = left < viewportLeft + viewportWidth / 2 ? maxLeft : viewportLeft + pad;
+                top = top < viewportTop + viewportHeight / 2 ? maxTop : viewportTop + pad;
+            }
+        }
         friendNo.classList.add('is-dodging');
-        friendNo.style.left = `${pad + Math.random() * (maxLeft - pad)}px`;
-        friendNo.style.top = `${pad + Math.random() * (maxTop - pad)}px`;
+        friendNo.style.left = `${left}px`;
+        friendNo.style.top = `${top}px`;
     }
 
     function openFriendRequest() {
@@ -383,11 +400,11 @@
     }
 
     friendNo?.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse') dodgeNo();
+        if (event.pointerType === 'mouse') dodgeNo(event);
     });
-    friendNo?.addEventListener('pointerdown', (event) => { event.preventDefault(); dodgeNo(); });
+    friendNo?.addEventListener('pointerdown', (event) => { event.preventDefault(); dodgeNo(event); });
     friendNo?.addEventListener('focus', dodgeNo);
-    friendNo?.addEventListener('click', (event) => { event.preventDefault(); dodgeNo(); });
+    friendNo?.addEventListener('click', (event) => { event.preventDefault(); dodgeNo(event); });
 
     friendYes?.addEventListener('click', () => {
         friendAccepted = true;
@@ -407,8 +424,7 @@
 
     friendDone?.addEventListener('click', () => {
         stopTyping();
-        if (friendDialog?.open) friendDialog.close();
-        closeFinale();
+        window.location.assign(friendDialog?.dataset.homeUrl || 'index.php');
     });
 
     friendDialog?.addEventListener('close', stopTyping);
