@@ -49,6 +49,12 @@
     background: #fae1ec;
 }
 
+/* Intro page (index.php): a static birthday scene behind the start panel.
+   The .entry-intro overlay's backdrop blur softens this image into a teaser. */
+.intro-page {
+    background: #fae1ec url('../images/entry-poster-wide.webp') center / cover no-repeat;
+}
+
 .entry-intro {
     position: fixed;
     z-index: 4;
@@ -272,6 +278,10 @@
 @media (max-aspect-ratio: 4/5) {
     .entry-background-video {
         object-position: center;
+        background-image: url('../images/entry-poster-portrait.webp');
+    }
+
+    .intro-page {
         background-image: url('../images/entry-poster-portrait.webp');
     }
 

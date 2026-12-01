@@ -5,12 +5,7 @@
     const surpriseFrame = document.querySelector('[data-surprise-frame]');
     const yesSound = document.querySelector('[data-yes-sound]');
     const backgroundVideo = document.querySelector('[data-background-video]');
-    const entryIntro = document.querySelector('[data-entry-intro]');
-    const entryStart = document.querySelector('[data-entry-start]');
     let backgroundVideoHasAudio = false;
-
-    // The intro screen stays a still, blurred poster; the video only starts
-    // playing on the next screen, once the person taps the start button.
 
     function stopBackgroundVideo() {
         if (!backgroundVideo) return;
@@ -26,11 +21,26 @@
         backgroundVideo.play().catch(() => {});
     }
 
-    entryStart?.addEventListener('click', () => {
-        startBackgroundVideo();
-        if (entryIntro) entryIntro.hidden = true;
-        if (entryCard) entryCard.hidden = false;
-        yesButton?.focus({ preventScroll: true });
+    // The entry page is reached by clicking the intro link, so start the video
+    // as soon as it loads. Try with sound (the previous click may allow it);
+    // if the browser blocks sound without a fresh gesture, fall back to a muted
+    // play so the scene still moves. Sound then turns on at the first interaction.
+    function kickBackgroundVideo() {
+        if (!backgroundVideo) return;
+        backgroundVideo.muted = false;
+        backgroundVideo.volume = .55;
+        backgroundVideo.play()
+            .then(() => { backgroundVideoHasAudio = true; })
+            .catch(() => {
+                backgroundVideo.muted = true;
+                backgroundVideo.play().catch(() => {});
+            });
+    }
+    kickBackgroundVideo();
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted && backgroundVideo && backgroundVideo.paused) {
+            backgroundVideo.play().catch(() => {});
+        }
     });
 
     if (yesButton && entryCard && surpriseFrame && yesSound) {
