@@ -62,17 +62,6 @@
         }
 
         function turnCard(flipped, turns) {
-            const otherWishes = isWishCard && flipped
-                ? wishCards.filter((wish) => wish.element !== card)
-                : [];
-            for (const wish of otherWishes) {
-                if (wish.isRevealed()) {
-                    wish.closeWithSpin();
-                } else {
-                    wish.cancelSpin();
-                }
-            }
-
             spinCard(flipper, () => {
                 if (isWishCard && !wishes.open) return;
                 showCardFace(flipped);

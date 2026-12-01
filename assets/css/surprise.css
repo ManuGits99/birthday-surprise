@@ -1314,8 +1314,30 @@
     }
 
     .wish-message {
-        font-size: 1rem;
-        line-height: 1.6;
+        font-size: .83rem;
+        line-height: 1.5;
+    }
+
+    .friend-emoji { font-size: 2.1rem; }
+    .friend-ask h2,
+    .friend-thanks h2 { font-size: clamp(1.5rem, 6.5vw, 2.2rem); }
+
+    .friend-ask,
+    .friend-thanks {
+        min-height: 14rem;
+        gap: .85rem;
+        padding: 1.8rem 1.4rem 2rem;
+    }
+
+    .friend-choices { gap: .8rem; }
+
+    .friend-yes,
+    .friend-no,
+    .friend-done {
+        min-height: 40px;
+        min-width: 5rem;
+        padding: .45rem 1rem;
+        font-size: .92rem;
     }
 }
 
