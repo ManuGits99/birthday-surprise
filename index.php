@@ -23,6 +23,10 @@ $confettiLanes = [4, 9, 14, 19, 24, 30, 36, 43, 57, 64, 70, 76, 81, 86, 91, 96];
 </head>
 <body class="entry-page entry-page--birthday">
     <div class="entry-atmosphere" aria-hidden="true">
+        <video class="entry-background-video" loop playsinline preload="auto" poster="<?= e(url('assets/images/birthday-party-wide.webp')) ?>" data-background-video>
+            <source media="(max-aspect-ratio: 4/5)" src="<?= e(asset('assets/videos/happy-birthday-kritika-portrait.mp4')) ?>" type="video/mp4">
+            <source src="<?= e(asset('assets/videos/happy-birthday-kritika.mp4')) ?>" type="video/mp4">
+        </video>
         <div class="entry-scene">
             <div class="entry-balloon-sway entry-balloon-sway--left"></div>
             <div class="entry-balloon-sway entry-balloon-sway--right"></div>
@@ -40,7 +44,15 @@ $confettiLanes = [4, 9, 14, 19, 24, 30, 36, 43, 57, 64, 70, 76, 81, 86, 91, 96];
             <?php endforeach; ?>
         </div>
     </div>
-    <main class="entry-card" aria-labelledby="entry-title">
+    <section class="entry-intro" data-entry-intro role="dialog" aria-modal="true" aria-labelledby="intro-title">
+        <div class="entry-intro__panel">
+            <span class="entry-intro__emoji" aria-hidden="true">🎉</span>
+            <h1 id="intro-title"><strong>Kritika!</strong></h1>
+            <p>Suprise wait kar raha hai tera andar. 😁</p>
+            <button class="entry-intro__start" type="button" data-entry-start><span aria-hidden="true">♥</span> Button Daba</button>
+        </div>
+    </section>
+    <main class="entry-card" aria-labelledby="entry-title" hidden>
         <div class="entry-copy">
             <span class="entry-mark" aria-hidden="true">
                 <img src="<?= e(url('assets/images/heart-animation-transparent.gif')) ?>" width="480" height="418" alt="">

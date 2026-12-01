@@ -4,11 +4,37 @@
     const entryCard = document.querySelector('.entry-card');
     const surpriseFrame = document.querySelector('[data-surprise-frame]');
     const yesSound = document.querySelector('[data-yes-sound]');
+    const backgroundVideo = document.querySelector('[data-background-video]');
+    const entryIntro = document.querySelector('[data-entry-intro]');
+    const entryStart = document.querySelector('[data-entry-start]');
+    let backgroundVideoHasAudio = false;
+
+    function stopBackgroundVideo() {
+        if (!backgroundVideo) return;
+        backgroundVideo.pause();
+        backgroundVideo.currentTime = 0;
+    }
+
+    function startBackgroundVideo() {
+        if (!backgroundVideo) return;
+        backgroundVideoHasAudio = true;
+        backgroundVideo.muted = false;
+        backgroundVideo.volume = .55;
+        backgroundVideo.play().catch(() => {});
+    }
+
+    entryStart?.addEventListener('click', () => {
+        startBackgroundVideo();
+        if (entryIntro) entryIntro.hidden = true;
+        if (entryCard) entryCard.hidden = false;
+        yesButton?.focus({ preventScroll: true });
+    });
 
     if (yesButton && entryCard && surpriseFrame && yesSound) {
         const yesLabel = yesButton.textContent;
 
         function showSurprise() {
+            stopBackgroundVideo();
             surpriseFrame.hidden = false;
             surpriseFrame.classList.remove('is-ready');
             surpriseFrame.addEventListener('load', () => {
@@ -28,6 +54,7 @@
             yesButton.textContent = yesLabel;
             yesButton.removeAttribute('aria-busy');
             document.title = 'A Little Surprise';
+            startBackgroundVideo();
         }
 
         yesButton.addEventListener('click', (event) => {
@@ -58,16 +85,20 @@
     const noButton = choiceArea?.querySelector('[data-no-answer]');
     if (!noButton) return;
 
-    const spots = ['lower-left', 'middle-right', 'middle-left', 'lower-right'];
+    const desktopSpots = ['lower-left', 'middle-right', 'middle-left', 'lower-right'];
+    const mobileSpots = ['middle-right', 'middle-left'];
     let nextSpot = 0;
 
     function moveNoButton() {
+        const spots = window.matchMedia('(max-width: 30rem)').matches ? mobileSpots : desktopSpots;
+        if (nextSpot >= spots.length) nextSpot = 0;
         choiceArea.dataset.noSpot = spots[nextSpot];
         nextSpot = (nextSpot + 1) % spots.length;
     }
 
     noButton.addEventListener('pointerenter', (event) => {
         if (event.pointerType === 'mouse') {
+            startBackgroundVideo();
             moveNoButton();
         }
     });
@@ -79,6 +110,7 @@
             if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) return;
         }
 
+        startBackgroundVideo();
         moveNoButton();
     });
 })();

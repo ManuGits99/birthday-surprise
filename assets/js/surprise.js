@@ -35,7 +35,7 @@
     function updateCakeUnlock() {
         const unlocked = memoryCards.length > 0 && openedMemoryCards.size === memoryCards.length;
         cakeCard?.classList.toggle('is-unlocked', unlocked);
-        if (cakeAction) cakeAction.textContent = unlocked ? 'Reveal card' : 'Open both memories first';
+        if (cakeAction) cakeAction.textContent = unlocked ? 'Reveal card' : 'Open karo pehle baaki cards😊';
         return unlocked;
     }
 
@@ -65,15 +65,31 @@
             spinCard(flipper, () => {
                 if (isWishCard && !wishes.open) return;
                 showCardFace(flipped);
-                if (flipped && memoryCards.includes(card)) {
-                    openedMemoryCards.add(card);
+                if (memoryCards.includes(card)) {
+                    if (flipped) {
+                        openedMemoryCards.add(card);
+                    } else {
+                        openedMemoryCards.delete(card);
+                    }
                     updateCakeUnlock();
                 }
             }, turns);
         }
 
-        front.addEventListener('click', () => turnCard(true, 2));
-        flipBack?.addEventListener('click', () => turnCard(false, 1));
+        front.addEventListener('click', () => {
+            if (typeof birthdaySound !== 'undefined') {
+                birthdaySound.unlock();
+                birthdaySound.play(isWishCard ? 'wish' : 'pop');
+            }
+            turnCard(true, 2);
+        });
+        flipBack?.addEventListener('click', () => {
+            if (typeof birthdaySound !== 'undefined') {
+                birthdaySound.unlock();
+                birthdaySound.play('pop', 1);
+            }
+            turnCard(false, 1);
+        });
 
         if (isWishCard) {
             const cancelSpin = () => {
@@ -279,11 +295,15 @@
 
     revealButton.addEventListener('click', () => {
         if (!updateCakeUnlock()) {
+            soundEffects?.unlock();
+            soundEffects?.play('pop', 2);
             finaleLockDialog?.showModal();
             return;
         }
         if (finale.open) return;
 
+        soundEffects?.unlock();
+        soundEffects?.play('unwrap');
         resetFinale();
         revealButton.focus({ preventScroll: true });
         finale.showModal();
@@ -318,6 +338,7 @@
         'Once Again, Happy Birthday 🥳',
     ];
     let friendAccepted = false;
+    let noDodgeUntil = 0;
     let typeTimer;
 
     function stopTyping() {
@@ -404,9 +425,29 @@
     friendNo?.addEventListener('pointerenter', (event) => {
         if (event.pointerType === 'mouse') dodgeNo(event);
     });
-    friendNo?.addEventListener('pointerdown', (event) => { event.preventDefault(); dodgeNo(event); });
+    friendNo?.addEventListener('pointerdown', (event) => {
+        // On touch screens, moving the button during pointerdown can otherwise
+        // send the following click to the Yes button underneath its old position.
+        noDodgeUntil = Date.now() + 900;
+        event.preventDefault();
+        event.stopPropagation();
+        dodgeNo(event);
+    });
     friendNo?.addEventListener('focus', dodgeNo);
-    friendNo?.addEventListener('click', (event) => { event.preventDefault(); dodgeNo(event); });
+    friendNo?.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        noDodgeUntil = Date.now() + 900;
+        dodgeNo(event);
+    });
+
+    // Capture a stray post-touch click before it reaches Yes after No has moved.
+    friendDialog?.addEventListener('click', (event) => {
+        if (Date.now() < noDodgeUntil) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }
+    }, true);
 
     friendYes?.addEventListener('click', () => {
         friendAccepted = true;
