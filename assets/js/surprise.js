@@ -181,7 +181,6 @@
         particles.append(fragment);
     }
 
-    const closeButton = finale.querySelector('[data-close-cake]');
     const closeWishesButton = wishes?.querySelector('[data-close-wishes]');
     const wishesAccess = finale.querySelector('[data-wishes-access]');
     const wishesNotice = wishesAccess?.querySelector('[data-wishes-notice]');
@@ -300,9 +299,12 @@
 
     wishesNotice?.addEventListener('click', openWishes);
     wishesLauncher?.addEventListener('click', openWishes);
-    closeWishesButton?.addEventListener('click', () => wishes.close());
+    closeWishesButton?.addEventListener('click', () => {
+        wishes.close();
+        openFriendRequest();
+    });
     closeFinaleLockButton?.addEventListener('click', () => finaleLockDialog?.close());
-    // Friend-request popup: shown when the finale close (X) is tapped.
+    // Friend-request popup: shown after the birthday-wishes popup is closed.
     const friendDialog = document.querySelector('[data-friend-dialog]');
     const friendAsk = friendDialog?.querySelector('[data-friend-ask]');
     const friendThanks = friendDialog?.querySelector('[data-friend-thanks]');
@@ -434,7 +436,6 @@
         if (!friendAccepted) event.preventDefault();
     });
 
-    closeButton?.addEventListener('click', openFriendRequest);
     closePhotoViewerButton?.addEventListener('click', () => closePhotoViewer());
     photoViewer?.addEventListener('click', (event) => {
         if (event.target === photoViewer) closePhotoViewer();

@@ -82,10 +82,6 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
     <dialog id="birthday-finale" class="cake-finale" aria-labelledby="finale-title">
         <div class="finale-particles" data-finale-particles aria-hidden="true"></div>
         <section class="cake-stage">
-            <button class="finale-dismiss" type="button" aria-label="Close birthday finale" data-close-cake autofocus>
-                <span class="finale-dismiss-icon" aria-hidden="true"></span>
-            </button>
-
             <div class="cake-stage-content">
                 <h2 id="finale-title">Happy Birthday <?= e($birthday['name']) ?>!</h2>
                 <img class="cake-photo" src="<?= e(url('assets/images/birthday-cake.webp')) ?>" alt="Pink birthday cake with glowing candles" width="960" height="1200" decoding="async">
