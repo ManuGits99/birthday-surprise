@@ -52,7 +52,6 @@ if (function_exists('curl_init')) {
         $diag['telegram'] = json_decode($res, true);
         $diag['ok'] = strpos($res, '"ok":true') !== false;
     }
-    curl_close($ch);
 } else {
     $diag['method'] = 'stream';
     $context = stream_context_create(['http' => [

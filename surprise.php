@@ -122,7 +122,7 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
             </button>
             <button class="finale-wishes-launcher" type="button" data-wishes-launcher aria-haspopup="dialog" aria-controls="birthday-wishes">
                 <span aria-hidden="true">😊</span>
-                Birthday wishes
+                Birthday Message
             </button>
         </div>
         <div class="finale-wishes-status" data-wishes-status role="status"></div>
@@ -170,7 +170,7 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
 
     <dialog id="friend-request" class="friend-dialog" aria-labelledby="friend-title" data-friend-dialog data-accept-url="<?= e(url('friend-accept.php')) ?>">
         <div class="friend-ask" data-friend-ask>
-            <span class="friend-emoji" aria-hidden="true">🥹</span>
+            <span class="friend-emoji" aria-hidden="true">👉👈</span>
             <h2 id="friend-title">Kya tum meri friend banogi?</h2>
             <div class="friend-choices">
                 <button class="friend-yes" type="button" data-friend-yes>Yes</button>
@@ -178,9 +178,9 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
             </div>
         </div>
         <div class="friend-thanks" data-friend-thanks hidden>
-            <span class="friend-emoji" aria-hidden="true">🥰</span>
+            <span class="friend-emoji" aria-hidden="true">😊</span>
             <h2>Thank you for accepting! 💖</h2>
-            <p class="friend-type" data-friend-type aria-live="polite">Ab hum friends hain 😊</p>
+            <p class="friend-type" data-friend-type aria-live="polite">Ab hum friends hain 😛</p>
             <button class="friend-done" type="button" data-friend-done>Close</button>
         </div>
     </dialog>

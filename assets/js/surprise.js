@@ -322,9 +322,9 @@
     const friendDone = friendDialog?.querySelector('[data-friend-done]');
     const friendType = friendDialog?.querySelector('[data-friend-type]');
     const friendTypeLines = [
-        'Ab hum friends hain, forever 🫶',
-        'Best friends, forever & always 💕',
-        'Tumne mera din bana diya 🥰',
+        'Ab hum friends hain, forever 😁',
+        'friends, forever & always 🙌',
+        'Once Again, Happy Birthday 🥳',
     ];
     let friendAccepted = false;
     let typeTimer;
