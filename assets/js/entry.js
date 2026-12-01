@@ -9,18 +9,8 @@
     const entryStart = document.querySelector('[data-entry-start]');
     let backgroundVideoHasAudio = false;
 
-    // Keep the scene alive on the intro screen: play muted right away so the
-    // real frames (balloons, cake, puppy, cloud message) show instead of the
-    // static poster. Sound is turned on later on the first interaction.
-    function kickBackgroundVideo() {
-        if (!backgroundVideo || backgroundVideoHasAudio) return;
-        backgroundVideo.muted = true;
-        backgroundVideo.play().catch(() => {});
-    }
-    kickBackgroundVideo();
-    // Also re-start after a back/forward (bfcache) restore, where the video
-    // can come back paused and the script does not run again.
-    window.addEventListener('pageshow', kickBackgroundVideo);
+    // The intro screen stays a still, blurred poster; the video only starts
+    // playing on the next screen, once the person taps the start button.
 
     function stopBackgroundVideo() {
         if (!backgroundVideo) return;

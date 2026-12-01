@@ -275,12 +275,12 @@
         background-image: url('../images/entry-poster-portrait.webp');
     }
 
-    /* On phones the portrait scene (puppy, cloud message) should read clearly
-       through the intro, so soften the overlay. Desktop keeps its stronger tint. */
+    /* Intro screen on phones: keep the scene a soft, blurred teaser. The clear
+       video plays on the next screen after the start button is tapped. */
     .entry-intro {
-        background: rgb(71 15 49 / 12%);
-        -webkit-backdrop-filter: blur(1px);
-        backdrop-filter: blur(1px);
+        background: rgb(71 15 49 / 18%);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
     }
 
     .entry-scene {
