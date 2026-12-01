@@ -1231,6 +1231,8 @@
 
     /* Mobile: smaller card titles and more compact buttons */
     .reveal-name { font-size: clamp(1.05rem, 4.6vw, 1.5rem); }
+    .reveal-memory strong { font-size: .9rem; }
+    .reveal-memory p { font-size: .82rem; line-height: 1.5; }
 
     .reveal-action {
         min-height: 34px;

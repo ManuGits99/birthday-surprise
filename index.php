@@ -14,6 +14,7 @@ $confettiLanes = [4, 9, 14, 19, 24, 30, 36, 43, 57, 64, 70, 76, 81, 86, 91, 96];
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#fae1ec">
+    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/png" href="<?= e(url('assets/images/happy-birthday-kritika-favicon.png')) ?>">
     <link rel="apple-touch-icon" href="<?= e(url('assets/images/happy-birthday-kritika-favicon.png')) ?>">
     <title>A Little Surprise</title>
