@@ -26,6 +26,7 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
     <title>Pick a Card | Birthday Surprise</title>
     <link rel="stylesheet" href="<?= e(asset('assets/css/entry.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('assets/css/surprise.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('assets/css/responsive.css')) ?>">
     <script src="<?= e(asset('assets/js/audio.js')) ?>" defer></script>
     <script src="<?= e(asset('assets/js/surprise.js')) ?>" defer></script>
 </head>

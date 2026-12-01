@@ -62,9 +62,9 @@
     display: grid;
     place-items: center;
     padding: 1.25rem;
-    background: rgb(71 15 49 / 36%);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    /* Desktop: keep the birthday scene crisp behind a light tint. Phones add a
+       blur (below) for a softer teaser. */
+    background: rgb(71 15 49 / 12%);
 }
 
 .entry-intro[hidden] { display: none; }
@@ -275,51 +275,7 @@
     to { background-position: 100% 50%; }
 }
 
-@media (max-aspect-ratio: 4/5) {
-    .entry-background-video {
-        object-position: center;
-        background-image: url('../images/entry-poster-portrait.webp');
-    }
-
-    .intro-page {
-        background-image: url('../images/entry-poster-portrait.webp');
-    }
-
-    /* Intro screen on phones: keep the scene a soft, blurred teaser. The clear
-       video plays on the next screen after the start button is tapped. */
-    .entry-intro {
-        background: rgb(71 15 49 / 18%);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
-    }
-
-    .entry-scene {
-        --scene-ratio: 850 / 1510;
-        --scene-image: url('../images/birthday-party-tall.webp');
-    }
-
-    .entry-balloon-sway--left {
-        --balloon-mask: linear-gradient(#000 0 19%, transparent 28%);
-        --balloon-anchor: 50%;
-    }
-
-    .entry-balloon-sway--right { display: none; }
-    .entry-candles--wide { display: none; }
-    .entry-candles--tall { display: block; }
-    .entry-candle-glow { width: 4.8%; height: 4%; }
-}
-
-/* iPhone 16 Pro Max in portrait: 440 x 956 CSS pixels.
-   Fill the screen so the balloons, cake, cloud message and puppy sit at the
-   real edges; only a thin sliver is cropped from the left/right gift boxes. */
-@media (min-width: 430px) and (max-width: 450px) and (min-height: 900px) and (max-aspect-ratio: 4/5) {
-    .entry-background-video {
-        object-fit: cover;
-        object-position: center;
-    }
-
-    .entry-card { transform: none; }
-}
+/* Viewport / device responsive rules now live in responsive.css (loaded last). */
 
 @media (prefers-reduced-motion: reduce) {
     .entry-balloon-sway, .entry-candles, .entry-confetti { display: none; }
@@ -461,50 +417,5 @@
 .choice-area[data-no-spot$='-left'] .answer-no { grid-column: 1; }
 .choice-area[data-no-spot$='-right'] .answer-no { justify-self: end; }
 
-@media (max-width: 30rem) {
-    .entry-card {
-        width: min(100%, 23.5rem);
-        padding: 1.1rem .95rem .8rem;
-        border-radius: 1.4rem;
-    }
-
-    .entry-mark { width: 43px; height: 43px; margin-bottom: .5rem; }
-    .entry-card h1 { font-size: clamp(2.65rem, 13vw, 3.5rem); }
-    .entry-message { margin-top: .45rem; font-size: .88rem; }
-    .entry-question { margin-top: .25rem; font-size: .84rem; }
-
-    .choice-area {
-        --answer-width: clamp(4rem, 21vw, 5.5rem);
-        grid-template-rows: repeat(2, minmax(38px, max-content));
-        gap: .4rem .7rem;
-        margin-top: .8rem;
-    }
-
-    .entry-button {
-        min-height: 38px;
-        padding: .35rem .6rem;
-        border-radius: .75rem;
-        font-size: .9rem;
-    }
-}
-
-@media (max-height: 32rem) {
-    .entry-card { padding-block: 1.15rem .85rem; }
-    .entry-mark { width: 3rem; height: 3rem; margin-bottom: .75rem; }
-    .entry-card h1 { font-size: clamp(2.1rem, 7vw, 2.75rem); }
-    .entry-message { margin-top: .6rem; }
-    .choice-area { margin-top: 1rem; }
-}
-
-@media (orientation: landscape) and (min-width: 32rem) and (max-height: 32rem) {
-    .entry-card {
-        display: grid;
-        width: min(100%, 44rem);
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: center;
-        gap: clamp(1rem, 4vw, 2rem);
-    }
-
-    .choice-area { margin-top: 0; }
-}
+/* Narrow / short / landscape-phone tuning for the entry card is in responsive.css. */
 

@@ -24,6 +24,7 @@ $confettiLanes = [4, 9, 14, 19, 24, 30, 36, 43, 57, 64, 70, 76, 81, 86, 91, 96];
     <link rel="apple-touch-icon" href="<?= e(url('assets/images/happy-birthday-kritika-favicon.png')) ?>">
     <title>A Little Surprise</title>
     <link rel="stylesheet" href="<?= e(asset('assets/css/entry.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('assets/css/responsive.css')) ?>">
     <script src="<?= e(asset('assets/js/entry.js')) ?>" defer></script>
 </head>
 <body class="entry-page entry-page--birthday">

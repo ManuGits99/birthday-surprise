@@ -18,6 +18,7 @@ header('Expires: 0');
     <link rel="apple-touch-icon" href="<?= e(url('assets/images/happy-birthday-kritika-favicon.png')) ?>">
     <title>A Little Surprise</title>
     <link rel="stylesheet" href="<?= e(asset('assets/css/entry.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('assets/css/responsive.css')) ?>">
 </head>
 <body class="entry-page entry-page--birthday intro-page">
     <section class="entry-intro entry-intro--page" role="dialog" aria-modal="true" aria-labelledby="intro-title">
