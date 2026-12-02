@@ -179,7 +179,7 @@ if (PHP_SAPI === 'cli-server' && $audioUrl === BIRTHDAY_AUDIO_PATH) {
         </div>
         <div class="friend-thanks" data-friend-thanks hidden>
             <span class="friend-emoji" aria-hidden="true">😊</span>
-            <h2>Thank you for accepting! 💖</h2>
+            <h2>Thank you for accepting! 🎉</h2>
             <p class="friend-type" data-friend-type aria-live="polite">Ab hum friends hain 😛</p>
             <button class="friend-done" type="button" data-friend-done>Close</button>
         </div>
