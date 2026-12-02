@@ -213,6 +213,21 @@
     let activeFinaleRun;
     let photoTrigger;
 
+    // Warm up the birthday song on the first interaction so it is already
+    // buffered when the finale opens. Without this the <audio> uses
+    // preload="none", so the file only starts downloading at open time and
+    // the song begins a few seconds late on mobile.
+    if (hasAudio) {
+        const warmUpAudio = () => {
+            if (audio.hasAttribute('src')) return;
+            audio.preload = 'auto';
+            audio.src = audioSource;
+            audio.load();
+        };
+        document.addEventListener('pointerdown', warmUpAudio, { once: true });
+        document.addEventListener('keydown', warmUpAudio, { once: true });
+    }
+
     function closePhotoViewer(restoreFocus = true) {
         if (!photoViewer || photoViewer.hidden) return;
         photoViewer.hidden = true;

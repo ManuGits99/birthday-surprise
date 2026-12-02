@@ -19,6 +19,10 @@ header('Expires: 0');
     <title>A Little Surprise</title>
     <link rel="stylesheet" href="<?= e(asset('assets/css/entry.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('assets/css/responsive.css')) ?>">
+    <!-- Prefetch the entry background video during the intro so it is cached and
+         plays instantly once the next page loads (mobile uses the portrait file). -->
+    <link rel="prefetch" as="video" type="video/mp4" media="(max-aspect-ratio: 4/5)" href="<?= e(asset('assets/videos/happy-birthday-kritika-portrait.mp4')) ?>">
+    <link rel="prefetch" as="video" type="video/mp4" media="(min-aspect-ratio: 4/5)" href="<?= e(asset('assets/videos/happy-birthday-kritika.mp4')) ?>">
 </head>
 <body class="entry-page entry-page--birthday intro-page">
     <section class="entry-intro entry-intro--page" role="dialog" aria-modal="true" aria-labelledby="intro-title">
