@@ -42,14 +42,14 @@ $birthday = [
             'height' => 1000,
             'alt' => 'Little You, Big Smile 🧸',
             'title' => 'Little You, Big Smile 🧸',
-            'note' => 'Chhoti si smile se lekar aaj tak—tumhari cuteness aur positivity same hi hai. Hamesha khush rehna, friend! 🌸',
+            'note' => 'Chhoti si smile se lekar aaj tak—tumhari energy aur positivity same hi hai. Hamesha khush rehna, friend! 🌸',
         ],
         [
             'image' => 'assets/images/memory-placeholder.svg',
             'width' => 800,
             'height' => 1000,
             'alt' => 'A pink birthday cake with glowing candles',
-            'title' => 'Simplicity mein beauty 👸',
+            'title' => 'Simple aur best 🌟',
             'note' => 'If we each take a slice from opposite sides, nobody can tell how much we’ve eaten. Probably.',
         ],
         [
