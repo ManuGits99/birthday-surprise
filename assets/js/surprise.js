@@ -213,17 +213,19 @@
     let activeFinaleRun;
     let photoTrigger;
 
-    // Warm up the birthday song on the first interaction so it is already
-    // buffered when the finale opens. Without this the <audio> uses
-    // preload="none", so the file only starts downloading at open time and
-    // the song begins a few seconds late on mobile.
+    // Warm up the birthday song well before the finale so it is already
+    // buffered and starts instantly when the finale opens. Without this the
+    // file only begins downloading at open time and the song starts a few
+    // seconds late on mobile.
     if (hasAudio) {
-        const warmUpAudio = () => {
-            if (audio.hasAttribute('src')) return;
-            audio.preload = 'auto';
-            audio.src = audioSource;
-            audio.load();
-        };
+        audio.preload = 'auto';
+        audio.src = audioSource;
+        // Buffer immediately for desktop / Android (they fetch on load).
+        audio.load();
+        // iOS only fetches media during a user gesture, so trigger another
+        // load on the first interaction to make sure it is buffered by the
+        // time the visitor reaches the finale.
+        const warmUpAudio = () => audio.load();
         document.addEventListener('pointerdown', warmUpAudio, { once: true });
         document.addEventListener('keydown', warmUpAudio, { once: true });
     }

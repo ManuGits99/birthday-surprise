@@ -21,22 +21,29 @@
         backgroundVideo.play().catch(() => {});
     }
 
-    // The entry page is reached by clicking the intro link, so start the video
-    // as soon as it loads. Try with sound (the previous click may allow it);
-    // if the browser blocks sound without a fresh gesture, fall back to a muted
-    // play so the scene still moves. Sound then turns on at the first interaction.
+    // On load, play the video MUTED. Mobile browsers allow muted autoplay but
+    // block sound until the first interaction; if we unmute here the browser
+    // just pauses the video instead of playing it. So we keep it muted now and
+    // switch the sound on at the first tap/click/key anywhere (below).
     function kickBackgroundVideo() {
         if (!backgroundVideo) return;
-        backgroundVideo.muted = false;
-        backgroundVideo.volume = .55;
-        backgroundVideo.play()
-            .then(() => { backgroundVideoHasAudio = true; })
-            .catch(() => {
-                backgroundVideo.muted = true;
-                backgroundVideo.play().catch(() => {});
-            });
+        backgroundVideo.muted = true;
+        backgroundVideo.play().catch(() => {});
     }
     kickBackgroundVideo();
+
+    // Turn the video's sound on at the very first interaction anywhere on the
+    // page — any tap, not only the No button — so sound starts as soon as the
+    // visitor touches the screen.
+    let videoSoundEnabled = false;
+    function enableVideoSoundOnce() {
+        if (videoSoundEnabled || !backgroundVideo) return;
+        videoSoundEnabled = true;
+        startBackgroundVideo();
+    }
+    ['pointerdown', 'touchstart', 'keydown'].forEach((type) => {
+        document.addEventListener(type, enableVideoSoundOnce, { once: true, passive: true });
+    });
     window.addEventListener('pageshow', (event) => {
         if (event.persisted && backgroundVideo && backgroundVideo.paused) {
             backgroundVideo.play().catch(() => {});
